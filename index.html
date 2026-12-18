@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acertijos de ordenamiento — Con Vale Muriel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Patrick+Hand&family=Rubik+Bubbles&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1e1e24;
+      --cream-bg: #fcf4dc;
+      --cream-card: #fff8e7;
+      --grid-soft: rgba(224, 198, 148, 0.72);
+      --peach: #fca378;
+      --peach-deep: #f2845c;
+      --butter: #ffe58f;
+      --mint: #c9e29b;
+      --lavender: #d6c5eb;
+      --sky: #bdd7e7;
+      --blush: #f7b8c8;
+      --sage: #2d8a56;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink);
+      background-color: #f4e7c5;
+      overflow-x: hidden;
+    }
+
+    /* Fondo crema cálido cuadriculado pastel (sin blanco puro) */
+    .notebook-bg {
+      background-color: var(--cream-bg);
+      background-image:
+        linear-gradient(to right, var(--grid-soft) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, var(--grid-soft) 1.5px, transparent 1.5px);
+      background-size: 34px 34px;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    .font-bubble {
+      font-family: 'Rubik Bubbles', 'Fredoka', cursive, sans-serif;
+    }
+
+    .font-cute {
+      font-family: 'Patrick Hand', cursive, sans-serif;
+    }
+
+    .doodle-card {
+      background: rgba(255, 249, 234, 0.96);
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 5px 0px rgba(30, 30, 36, 0.16);
+      border-radius: 24px;
+    }
+
+    .cute-panel {
+      background: #fffdf7;
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 5px 0px rgba(30, 30, 36, 0.13);
+      border-radius: 28px;
+    }
+
+    /* Marco tierno con borde punteado lila inspirado en la referencia */
+    .kawaii-dashed-box {
+      background: #fffdf8;
+      border: 4px solid #ffe28a;
+      outline: 3px dashed #d6bce8;
+      outline-offset: -10px;
+      border-radius: 32px;
+      box-shadow: 0 8px 20px rgba(224, 185, 120, 0.2);
+    }
+
+    /* Tipografía tierna limpia, gruesa y con sombra suave estilo sticker */
+    .title-cute {
+      color: #fca378;
+      -webkit-text-stroke: 2px #e67e51;
+      paint-order: stroke fill;
+      text-shadow:
+        0 4px 0 #e67e51,
+        0 9px 22px rgba(30, 30, 36, 0.14);
+      letter-spacing: 0.01em;
+    }
+
+    .cover-creator-badge {
+      background: linear-gradient(135deg, #ffe58f 0%, #ffd269 100%);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink), 0 10px 20px rgba(242, 132, 92, 0.22);
+      color: var(--ink);
+    }
+
+    .cover-title-halo {
+      background: radial-gradient(circle, rgba(255, 250, 232, 0.92) 0%, rgba(255, 248, 231, 0.68) 58%, rgba(252, 244, 220, 0) 80%);
+    }
+
+    .subtitle-cute {
+      background-color: #ffe58f;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 4px 0px #1e1e24;
+      color: var(--ink);
+    }
+
+    .slide-enter {
+      animation: fadeSlide 0.28s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-stage {
+      width: 100%;
+      max-width: 1240px;
+      min-height: 600px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      .slide-stage {
+        min-height: 670px;
+      }
+    }
+  </style>
+</head>
+<body class="notebook-bg min-h-screen flex flex-col justify-between select-none sm:select-auto">
+
+  <!-- Barra superior de navegación de diapositivas -->
+  <header class="w-full bg-[#fcf4dc]/95 backdrop-blur border-b-2 border-[#1e1e24] px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 z-30">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#fca378] text-[#1e1e24] font-display font-bold border-2 border-[#1e1e24] text-sm">
+        ♥
+      </span>
+      <span class="font-display font-bold text-sm sm:text-base text-[#1e1e24] truncate">
+        Acertijos de ordenamiento
+      </span>
+    </div>
+
+    <!-- Selector rápido de diapositiva -->
+    <div class="flex items-center gap-1.5 sm:gap-2 font-cute">
+      <button
+        id="prevBtn"
+        type="button"
+        aria-label="Diapositiva anterior"
+        class="px-3 py-1 rounded-2xl bg-[#fff8e7] hover:bg-[#ffe58f] active:translate-y-0.5 text-[#1e1e24] font-bold text-base border-2 border-[#1e1e24] transition cursor-pointer"
+      >
+        ← Anterior
+      </button>
+
+      <div class="px-3 py-1 rounded-2xl bg-[#bdd7e7]/65 border-2 border-[#1e1e24] text-sm sm:text-base font-bold text-[#1e1e24]">
+        <span id="slideCounter">1 / 20</span>
+      </div>
+
+      <select
+        id="slideJump"
+        aria-label="Ir a diapositiva"
+        class="hidden sm:block px-2.5 py-1 rounded-2xl bg-[#fff8e7] text-[#1e1e24] font-bold text-sm sm:text-base border-2 border-[#1e1e24] cursor-pointer"
+      ></select>
+
+      <button
+        id="nextBtn"
+        type="button"
+        aria-label="Siguiente diapositiva"
+        class="px-3 py-1 rounded-2xl bg-[#fca378] hover:bg-[#ffe58f] active:translate-y-0.5 text-[#1e1e24] font-bold text-base border-2 border-[#1e1e24] transition cursor-pointer"
+      >
+        Siguiente →
+      </button>
+    </div>
+  </header>
+
+  <!-- Escenario principal de la diapositiva -->
+  <main id="touchZone" class="flex-1 w-full flex items-center justify-center p-3 sm:p-6 lg:p-8">
+    <div id="slideContainer" class="slide-stage doodle-card notebook-bg p-4 sm:p-8 lg:p-10 flex flex-col justify-between">
+      <!-- El contenido de cada diapositiva se inyecta aquí -->
+    </div>
+  </main>
+
+  <!-- Pie minimalista con atajos -->
+  <footer class="w-full bg-[#fcf4dc]/95 border-t border-[#e2cfa6] px-4 py-2 text-center text-sm text-slate-700 font-cute">
+    Usa las flechas <kbd class="px-1.5 py-0.5 bg-[#fff8e7] border border-slate-500 rounded font-bold">←</kbd> <kbd class="px-1.5 py-0.5 bg-[#fff8e7] border border-slate-500 rounded font-bold">→</kbd>, desliza en pantalla táctil o haz clic en los botones.
+  </footer>
+
+  <script>
+    /**
+     * Manchas pastel suaves en las 4 esquinas para las diapositivas internas
+     */
+    const PASTEL_BLOBS = `
+      <svg class="pointer-events-none absolute -top-10 -left-10 w-48 h-48 sm:w-64 sm:h-64 z-0 opacity-90" viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="#b8d0df" d="M48,-68C62,-59,73,-44,79,-28C85,-12,86,6,80,22C74,38,61,52,46,62C31,72,14,78,-3,79C-20,80,-38,76,-52,66C-66,56,-76,40,-80,23C-84,6,-82,-12,-74,-28C-66,-44,-52,-58,-37,-67C-22,-76,-6,-80,10,-79C26,-78,34,-77,48,-68Z" transform="translate(90 90)" />
+      </svg>
+      <svg class="pointer-events-none absolute -top-10 -right-10 w-44 h-44 sm:w-56 sm:h-56 z-0 opacity-90" viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="#ffe28a" d="M42,-60C55,-52,66,-41,72,-27C78,-13,79,4,74,19C69,34,58,47,45,56C32,65,16,70,0,71C-16,72,-33,69,-46,60C-59,51,-68,36,-73,20C-78,4,-79,-13,-73,-28C-67,-43,-54,-56,-40,-64C-26,-72,-11,-75,3,-74C17,-73,29,-68,42,-60Z" transform="translate(112 86)" />
+      </svg>
+      <svg class="pointer-events-none absolute -bottom-12 -left-10 w-44 h-44 sm:w-56 sm:h-56 z-0 opacity-90" viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="#cde09b" d="M44,-62C58,-54,70,-42,76,-27C82,-12,82,6,76,22C70,38,58,52,44,61C30,70,13,74,-4,75C-21,76,-38,73,-52,63C-66,53,-77,37,-81,20C-85,3,-82,-15,-74,-30C-66,-45,-53,-57,-39,-65C-25,-73,-10,-77,4,-76C18,-75,30,-70,44,-62Z" transform="translate(86 118)" />
+      </svg>
+      <svg class="pointer-events-none absolute -bottom-10 -right-10 w-48 h-48 sm:w-64 sm:h-64 z-0 opacity-90" viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="#dcc6e8" d="M46,-65C60,-57,71,-44,77,-29C83,-14,84,3,79,19C74,35,63,49,49,59C35,69,18,75,1,76C-16,77,-33,73,-47,64C-61,55,-72,41,-78,25C-84,9,-85,-9,-79,-25C-73,-41,-60,-55,-45,-63C-30,-71,-13,-73,3,-73C19,-73,32,-73,46,-65Z" transform="translate(114 114)" />
+      </svg>
+    `;
+
+    /**
+     * Ilustraciones fieles al personaje mochi redondito de las referencias (con ojitos, mejillas rosadas y trazos limpios)
+     */
+    const CUTE_ART = {
+      coverBlobs: `
+        <svg class="pointer-events-none absolute -top-10 -left-10 w-56 h-56 sm:w-72 sm:h-72 z-0" viewBox="0 0 200 200" aria-hidden="true">
+          <path fill="#d8c3e8" d="M46.5,-66.8C60.7,-58.6,73,-46.3,79.5,-31.4C86,-16.5,86.7,1,81.4,16.7C76.1,32.4,64.8,46.3,51.2,56.8C37.6,67.3,21.7,74.4,4.9,76.4C-11.9,78.4,-29.6,75.3,-43.9,66.2C-58.2,57.1,-69.1,42,-74.8,25.1C-80.5,8.2,-81,-10.5,-74.4,-26.4C-67.8,-42.3,-54.1,-55.4,-39.1,-63.7C-24.1,-72,-7.8,-75.5,8.3,-75.6C24.4,-75.7,32.3,-75,46.5,-66.8Z" transform="translate(92 92)" />
+        </svg>
+        <svg class="pointer-events-none absolute -top-8 -right-8 w-44 h-44 sm:w-56 sm:h-56 z-0" viewBox="0 0 200 200" aria-hidden="true">
+          <path fill="#cde09b" d="M40.5,-58.7C53.2,-51.2,64.7,-41.2,71.2,-28.6C77.7,-16,79.2,-0.8,75.3,13.1C71.4,27,62.1,39.6,50.5,49.4C38.9,59.2,25,66.2,10.1,69.5C-4.8,72.8,-20.7,72.4,-34.6,66.1C-48.5,59.8,-60.4,47.6,-67.4,33.1C-74.4,18.6,-76.5,1.8,-72.5,-13.4C-68.5,-28.6,-58.4,-42.2,-45.8,-50C-33.2,-57.8,-18.1,-59.8,-2.4,-56.5C13.3,-53.2,27.8,-66.2,40.5,-58.7Z" transform="translate(112 84)" />
+        </svg>
+        <svg class="pointer-events-none absolute -bottom-10 -left-10 w-48 h-48 sm:w-64 sm:h-64 z-0" viewBox="0 0 200 200" aria-hidden="true">
+          <path fill="#ffe28a" d="M43.8,-61.4C57.5,-53.3,69.8,-42.2,76.1,-28.4C82.4,-14.6,82.7,1.9,77.6,16.8C72.5,31.7,62,45,49.2,54.8C36.4,64.6,21.3,70.9,5.5,72.6C-10.3,74.3,-26.8,71.4,-40.7,63.3C-54.6,55.2,-65.9,41.9,-72.1,26.5C-78.3,11.1,-79.4,-6.4,-73.7,-21.4C-68,-36.4,-55.5,-48.9,-41.4,-57.3C-27.3,-65.7,-11.6,-70,2.2,-73C16,-76,30.1,-69.5,43.8,-61.4Z" transform="translate(84 118)" />
+        </svg>
+        <svg class="pointer-events-none absolute -bottom-10 -right-10 w-56 h-56 sm:w-72 sm:h-72 z-0" viewBox="0 0 200 200" aria-hidden="true">
+          <path fill="#b8d0df" d="M46.2,-65.3C59.8,-57.4,70.7,-44.5,76.8,-29.6C82.9,-14.7,84.2,2.2,79.5,17.5C74.8,32.8,64.1,46.5,51,56.6C37.9,66.7,22.4,73.2,6.2,74.9C-10,76.6,-26.9,73.5,-41.2,65.3C-55.5,57.1,-67.2,43.8,-73.6,28.3C-80,12.8,-81.1,-4.9,-75.4,-20.2C-69.7,-35.5,-57.2,-48.4,-43.1,-56.5C-29,-64.6,-13.3,-67.9,1.6,-70.1C16.5,-72.3,32.6,-73.2,46.2,-65.3Z" transform="translate(115 115)" />
+        </svg>
+      `,
+
+      // Arriba izquierda portada: Reloj despertador + libreta azul con regla verde y lápiz amarillo
+      coverAlarmAndPad: `
+        <svg class="w-36 h-28 sm:w-52 sm:h-40 lg:w-60 lg:h-44 overflow-visible" viewBox="0 0 230 170" aria-hidden="true">
+          <g transform="translate(8, 20)">
+            <path d="M12,26 C4,14 16,4 28,12 L34,18 Z" fill="#f79c74" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M84,26 C92,14 80,4 68,12 L62,18 Z" fill="#f79c74" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <rect x="42" y="10" width="12" height="6" rx="3" fill="#f79c74" stroke="#1e1e24" stroke-width="2.4"/>
+            <path d="M24,92 L15,108 L29,98 Z" fill="#f79c74" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M72,92 L81,108 L67,98 Z" fill="#f79c74" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="48" cy="58" r="40" fill="#f9d877" stroke="#1e1e24" stroke-width="2.8"/>
+            <circle cx="48" cy="58" r="31" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.4"/>
+            <line x1="48" y1="31" x2="48" y2="35" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="48" y1="81" x2="48" y2="85" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="21" y1="58" x2="25" y2="58" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="71" y1="58" x2="75" y2="58" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="48" y1="58" x2="51" y2="38" stroke="#f79c74" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="48" y1="58" x2="58" y2="69" stroke="#f79c74" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="48" cy="58" r="3" fill="#1e1e24"/>
+          </g>
+          <g transform="translate(114, 10)">
+            <polygon points="8,44 72,24 94,86 30,108" fill="#f79c74" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="12,38 76,18 100,76 34,102" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <g transform="translate(56, 2) rotate(14)">
+              <rect x="0" y="0" width="17" height="78" rx="2" fill="#cde09b" stroke="#1e1e24" stroke-width="2.4"/>
+              <line x1="0" y1="12" x2="6" y2="12" stroke="#1e1e24" stroke-width="1.8"/>
+              <line x1="0" y1="22" x2="5" y2="22" stroke="#1e1e24" stroke-width="1.8"/>
+              <line x1="0" y1="32" x2="6" y2="32" stroke="#1e1e24" stroke-width="1.8"/>
+              <line x1="0" y1="42" x2="5" y2="42" stroke="#1e1e24" stroke-width="1.8"/>
+              <line x1="0" y1="52" x2="6" y2="52" stroke="#1e1e24" stroke-width="1.8"/>
+              <line x1="0" y1="62" x2="5" y2="62" stroke="#1e1e24" stroke-width="1.8"/>
+            </g>
+            <g transform="translate(46, 0) rotate(-8)">
+              <rect x="0" y="10" width="9" height="58" fill="#f9d877" stroke="#1e1e24" stroke-width="2.4"/>
+              <rect x="0" y="0" width="9" height="10" rx="2" fill="#f79c74" stroke="#1e1e24" stroke-width="2.4"/>
+              <polygon points="0,68 9,68 4.5,80" fill="#fce4b8" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <polygon points="3,76 6,76 4.5,80" fill="#1e1e24"/>
+            </g>
+          </g>
+        </svg>
+      `,
+
+      // Arriba derecha portada: Muñequita mochi redonda con moño rosado y ojitos volando sobre lápiz rosado
+      coverRocketPencilBuddy: `
+        <svg class="w-44 h-34 sm:w-60 sm:h-46 lg:w-68 lg:h-52 overflow-visible" viewBox="0 0 245 185" aria-hidden="true">
+          <polygon points="30,36 33,44 42,44 35,49 37,57 30,52 23,57 25,49 18,44 27,44" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="184,28 187,36 196,36 189,41 191,49 184,44 177,49 179,41 172,36 181,36" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="118,136 121,143 129,143 123,148 125,155 118,150 111,155 113,148 107,143 115,143" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="34,62 36,66 40,66 37,69 38,73 34,70 30,73 31,69 28,66 32,66" fill="#1e1e24"/>
+          <polygon points="188,58 190,62 194,62 191,65 192,69 188,66 184,69 185,65 182,62 186,62" fill="#1e1e24"/>
+          <!-- Nube de impulso -->
+          <path d="M188,118 L203,120 C206,110 218,110 221,118 C230,118 234,128 228,135 C231,143 221,150 213,145 C206,150 197,144 199,136 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="196" cy="108" r="3" fill="#ffffff" stroke="#1e1e24" stroke-width="2.2"/>
+          <circle cx="192" cy="146" r="3.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.2"/>
+          <circle cx="226" cy="153" r="3.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.2"/>
+          <!-- Lápiz gigante rosado -->
+          <g transform="translate(46, 86) rotate(13)">
+            <rect x="24" y="0" width="96" height="30" fill="#e6afc6" stroke="#1e1e24" stroke-width="2.6"/>
+            <line x1="24" y1="10" x2="120" y2="10" stroke="#d594b0" stroke-width="2"/>
+            <line x1="24" y1="20" x2="120" y2="20" stroke="#d594b0" stroke-width="2"/>
+            <rect x="120" y="0" width="16" height="30" fill="#cfd4d8" stroke="#1e1e24" stroke-width="2.6"/>
+            <line x1="128" y1="0" x2="128" y2="30" stroke="#1e1e24" stroke-width="2.2"/>
+            <path d="M136,0 L146,0 C153,0 156,6 156,15 C156,24 153,30 146,30 L136,30 Z" fill="#f3aac5" stroke="#1e1e24" stroke-width="2.6"/>
+            <polygon points="24,0 24,30 0,15" fill="#fde3a7" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="8,10 8,20 0,15" fill="#1e1e24"/>
+          </g>
+          <!-- Muñequita mochi acostadita abrazando el lápiz -->
+          <g transform="translate(64, 12)">
+            <!-- Cuerpito regordete sobre el lápiz -->
+            <path d="M56,66 C74,64 88,74 88,88 C88,96 81,104 74,102 C69,101 69,92 71,86 L54,84 C49,90 41,90 40,83 C39,76 47,68 56,66 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Cabeza mochi redonda grande -->
+            <ellipse cx="46" cy="46" rx="38" ry="34" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
+            <!-- Bracito apoyado en el lápiz -->
+            <path d="M36,76 C36,85 48,86 50,77" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Moño rosado arriba derecha -->
+            <g transform="translate(68, 15) rotate(22)">
+              <path d="M0,0 C-12,-10 -18,2 -6,9 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M4,2 C16,-6 20,8 6,12 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="2" cy="4" r="3.6" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.2"/>
+            </g>
+            <!-- Carita baja estilo kawaii con ojitos -->
+            <circle cx="32" cy="50" r="2.8" fill="#1e1e24"/>
+            <circle cx="56" cy="52" r="2.8" fill="#1e1e24"/>
+            <ellipse cx="24" cy="56" rx="5.5" ry="3.2" fill="#f6adc6"/>
+            <ellipse cx="64" cy="58" rx="5.5" ry="3.2" fill="#f6adc6"/>
+            <path d="M41,56 Q44,61 48,57" fill="none" stroke="#1e1e24" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `,
+
+      // Abajo izquierda portada: Muñequita mochi con moño rosado y ojitos abrazando transportador amarillo (sin forma de diente)
+      coverProtractorBuddy: `
+        <svg class="w-40 h-38 sm:w-56 sm:h-52 lg:w-64 lg:h-56 overflow-visible" viewBox="0 0 220 200" aria-hidden="true">
+          <polygon points="22,110 26,118 35,118 28,124 30,133 22,127 14,133 16,124 9,118 18,118" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.3" stroke-linejoin="round"/>
+          <polygon points="164,160 168,168 177,168 170,174 172,183 164,177 156,183 158,174 151,168 160,168" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.3" stroke-linejoin="round"/>
+          <polygon points="154,68 157,74 163,74 158,78 160,84 154,80 148,84 150,78 145,74 151,74" fill="#1e1e24"/>
+          <polygon points="36,136 39,142 45,142 40,146 42,152 36,148 30,152 32,146 27,142 33,142" fill="#1e1e24"/>
+          <polygon points="152,136 155,142 161,142 156,146 158,152 152,148 146,152 148,146 143,142 149,142" fill="#1e1e24"/>
+          <g transform="translate(38, 14)">
+            <!-- Cuerpito gordito corto con patitas redondas pequeñitas -->
+            <path d="M36,92 L34,154 C34,165 48,167 53,159 Q58,153 63,159 C68,167 82,165 82,154 L80,92 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Cabeza mochi ancha y redondita -->
+            <ellipse cx="58" cy="54" rx="45" ry="40" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
+            <!-- Moño rosado -->
+            <g transform="translate(88, 20) rotate(28)">
+              <path d="M-2,0 C-16,-12 -22,4 -7,11 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M4,2 C18,-8 23,8 7,13 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="1" cy="4" r="4.2" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.4"/>
+            </g>
+            <!-- Carita tierna baja con ojitos -->
+            <circle cx="42" cy="61" r="3" fill="#1e1e24"/>
+            <circle cx="74" cy="61" r="3" fill="#1e1e24"/>
+            <ellipse cx="33" cy="68" rx="6" ry="3.4" fill="#f6adc6"/>
+            <ellipse cx="83" cy="68" rx="6" ry="3.4" fill="#f6adc6"/>
+            <path d="M54,68 Q58,74 62,68" fill="none" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Transportador amarillo inclinado -->
+            <g transform="translate(48, 122) rotate(36)">
+              <path d="M-38,12 A38,38 0 0,1 38,12 Z" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M-21,5 A21,21 0 0,1 21,5 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <line x1="-28" y1="12" x2="-28" y2="7" stroke="#1e1e24" stroke-width="2"/>
+              <line x1="-18" y1="12" x2="-18" y2="8" stroke="#1e1e24" stroke-width="2"/>
+              <line x1="-8" y1="12" x2="-8" y2="7" stroke="#1e1e24" stroke-width="2"/>
+              <line x1="2" y1="12" x2="2" y2="8" stroke="#1e1e24" stroke-width="2"/>
+              <line x1="12" y1="12" x2="12" y2="7" stroke="#1e1e24" stroke-width="2"/>
+              <line x1="22" y1="12" x2="22" y2="8" stroke="#1e1e24" stroke-width="2"/>
+            </g>
+            <!-- Manitas redondas sujetando el transportador -->
+            <ellipse cx="28" cy="116" rx="7.5" ry="6" transform="rotate(-15 28 116)" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
+            <ellipse cx="78" cy="122" rx="7.5" ry="6" transform="rotate(15 78 122)" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
+          </g>
+        </svg>
+      `,
+
+      // Abajo derecha portada: Portalápices lila con lápiz, regla y lupa sobre dos libros apilados
+      coverDeskCaddyBooks: `
+        <svg class="w-44 h-36 sm:w-60 sm:h-48 lg:w-72 lg:h-56 overflow-visible" viewBox="0 0 250 195" aria-hidden="true">
+          <g transform="translate(94, 16) rotate(-6)">
+            <rect x="0" y="12" width="10" height="68" fill="#f9d877" stroke="#1e1e24" stroke-width="2.4"/>
+            <rect x="0" y="0" width="10" height="12" rx="3" fill="#cde09b" stroke="#1e1e24" stroke-width="2.4"/>
+            <line x1="0" y1="12" x2="10" y2="12" stroke="#1e1e24" stroke-width="2.4"/>
+          </g>
+          <g transform="translate(124, 6) rotate(7)">
+            <rect x="0" y="0" width="22" height="88" rx="2" fill="#f9d877" stroke="#1e1e24" stroke-width="2.4"/>
+            <line x1="0" y1="12" x2="7" y2="12" stroke="#1e1e24" stroke-width="1.8"/>
+            <line x1="0" y1="22" x2="5" y2="22" stroke="#1e1e24" stroke-width="1.8"/>
+            <line x1="0" y1="32" x2="7" y2="32" stroke="#1e1e24" stroke-width="1.8"/>
+            <line x1="0" y1="42" x2="5" y2="42" stroke="#1e1e24" stroke-width="1.8"/>
+            <line x1="0" y1="52" x2="7" y2="52" stroke="#1e1e24" stroke-width="1.8"/>
+            <line x1="0" y1="62" x2="5" y2="62" stroke="#1e1e24" stroke-width="1.8"/>
+          </g>
+          <g transform="translate(148, 16)">
+            <rect x="14" y="52" width="10" height="36" rx="3" transform="rotate(20 19 70)" fill="#f9d877" stroke="#1e1e24" stroke-width="2.4"/>
+            <circle cx="34" cy="34" r="27" fill="#dcc6e8" stroke="#1e1e24" stroke-width="2.4"/>
+            <circle cx="34" cy="34" r="22" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.2"/>
+          </g>
+          <path d="M84,78 L166,78 L164,122 C163,134 152,140 138,140 L112,140 C98,140 87,134 86,122 Z" fill="#dcc6e8" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="56" y="140" width="174" height="20" rx="3" fill="#f9d877" stroke="#1e1e24" stroke-width="2.6"/>
+          <rect x="74" y="147" width="156" height="7" rx="3" fill="#d9edf7" stroke="#1e1e24" stroke-width="2"/>
+          <rect x="38" y="160" width="192" height="28" rx="4" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.6"/>
+          <ellipse cx="82" cy="174" rx="22" ry="5.5" fill="#cde09b" stroke="#1e1e24" stroke-width="2"/>
+          <line x1="184" y1="160" x2="184" y2="188" stroke="#1e1e24" stroke-width="2.2"/>
+          <line x1="196" y1="160" x2="196" y2="188" stroke="#1e1e24" stroke-width="2.2"/>
+        </svg>
+      `,
+
+      // Muñequito mochi con lápiz celeste y borrador (referencia image_d140e1.png) con ojitos
+      cutePencilBuddy: `
+        <svg class="w-28 h-28 sm:w-34 sm:h-34 overflow-visible" viewBox="0 0 150 145" aria-hidden="true">
+          <polygon points="18,86 22,94 31,94 24,99 26,108 18,102 10,108 12,99 5,94 14,94" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="114,116 118,123 126,123 120,128 122,136 114,131 106,136 108,128 102,123 110,123" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="28,110 30,115 35,115 31,118 32,123 28,120 24,123 25,118 21,115 26,115" fill="#1e1e24"/>
+          <polygon points="130,108 132,113 137,113 133,116 134,121 130,118 126,121 127,116 123,113 128,113" fill="#1e1e24"/>
+          <!-- Cuerpo corto gordito + bracitos + patitas cortas redondeadas (idéntico a image_d140e1) -->
+          <path d="M52,86 L42,92 L50,102 L51,126 C51,135 61,137 66,130 Q74,124 82,130 C87,137 97,135 97,126 L98,102 L108,94 L96,86 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Cabeza mochi redonda con mechoncito integrado arriba -->
+          <path d="M70,18 C69,8 76,7 77,15 C81,7 88,11 82,19 C104,22 117,39 117,58 C117,80 98,95 74,95 C50,95 31,80 31,58 C31,39 47,22 70,18 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Carita tierna con ojitos -->
+          <circle cx="58" cy="61" r="2.9" fill="#1e1e24"/>
+          <circle cx="90" cy="61" r="2.9" fill="#1e1e24"/>
+          <ellipse cx="49" cy="67" rx="5.5" ry="3.2" fill="#f6adc6"/>
+          <ellipse cx="99" cy="67" rx="5.5" ry="3.2" fill="#f6adc6"/>
+          <path d="M70,66 Q74,72 78,66" fill="none" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Lápiz celeste inclinado a la izquierda -->
+          <g transform="translate(20, 48) rotate(-24)">
+            <rect x="0" y="0" width="13" height="10" rx="5" fill="#f3aac5" stroke="#1e1e24" stroke-width="2.4"/>
+            <rect x="0" y="9" width="13" height="7" fill="#cfd4d8" stroke="#1e1e24" stroke-width="2.4"/>
+            <rect x="0" y="16" width="13" height="38" fill="#c9e2ec" stroke="#1e1e24" stroke-width="2.4"/>
+            <polygon points="0,54 13,54 6.5,67" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+            <polygon points="4.5,63 8.5,63 6.5,67" fill="#1e1e24"/>
+          </g>
+          <!-- Borrador bicolor a la derecha -->
+          <g transform="translate(116, 62) rotate(32)">
+            <rect x="0" y="0" width="24" height="12" rx="2" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.4"/>
+            <rect x="0" y="12" width="24" height="24" rx="2" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.4"/>
+          </g>
+        </svg>
+      `,
+
+      // Muñequito mochi asomado detrás de cuaderno abierto con corazoncitos (referencia image_d13dbe.png arriba izq)
+      cuteOpenBookHeartsBuddy: `
+        <svg class="w-32 h-28 sm:w-38 sm:h-32 overflow-visible" viewBox="0 0 160 135" aria-hidden="true">
+          <!-- Corazoncitos rosados -->
+          <path d="M22,52 C18,46 10,49 13,56 C15,60 22,64 22,64 C22,64 29,60 31,56 C34,49 26,46 22,52 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2"/>
+          <path d="M126,34 C122,28 114,31 117,38 C119,42 126,46 126,46 C126,46 133,42 135,38 C138,31 130,28 126,34 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2"/>
+          <!-- Cabeza mochi redonda con mechoncito y bracito saludando -->
+          <path d="M72,14 C71,6 77,5 78,12 C81,5 87,8 83,15 C101,18 112,32 112,48 C112,66 96,78 76,78 C56,78 40,66 40,48 C40,32 53,18 72,14 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M98,66 C108,58 116,64 108,74" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="62" cy="50" r="2.7" fill="#1e1e24"/>
+          <circle cx="90" cy="50" r="2.7" fill="#1e1e24"/>
+          <ellipse cx="54" cy="55" rx="5" ry="2.9" fill="#f6adc6"/>
+          <ellipse cx="98" cy="55" rx="5" ry="2.9" fill="#f6adc6"/>
+          <path d="M73,54 Q76,59 79,54" fill="none" stroke="#1e1e24" stroke-width="2.3" stroke-linecap="round"/>
+          <!-- Cuaderno grande abierto -->
+          <polygon points="18,116 76,126 134,116 128,74 76,82 24,74" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M26,70 Q51,66 76,75 L76,120 Q51,111 22,113 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M126,70 Q101,66 76,75 L76,120 Q101,111 130,113 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Manita apoyada sobre la hoja izquierda -->
+          <ellipse cx="52" cy="72" rx="6.5" ry="5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.4"/>
+          <path d="M34,84 Q42,82 50,84 Q58,86 66,84" fill="none" stroke="#1e1e24" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M32,94 Q42,92 52,94 Q60,96 66,94" fill="none" stroke="#1e1e24" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M86,84 Q94,82 104,84 Q112,86 118,84" fill="none" stroke="#1e1e24" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M86,94 Q96,92 106,94 Q114,96 120,94" fill="none" stroke="#1e1e24" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      `,
+
+      // Muñequito mochi con mochila y regla celeste (referencia image_d1395f.png) con ojitos
+      cuteRulerBuddy: `
+        <svg class="w-28 h-28 sm:w-32 sm:h-32 overflow-visible" viewBox="0 0 140 135" aria-hidden="true">
+          <path d="M104,22 C100,16 92,19 95,26 C97,30 104,34 104,34 C104,34 111,30 113,26 C116,19 108,16 104,22 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2"/>
+          <!-- Mochila celeste a la espalda -->
+          <path d="M98,78 C114,78 116,104 100,106 Z" fill="#b8d8e8" stroke="#1e1e24" stroke-width="2.5"/>
+          <!-- Cuerpo corto redondeado -->
+          <path d="M52,82 L50,118 C50,126 60,127 65,121 Q71,116 77,121 C82,127 92,126 92,118 L90,82 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Cabeza mochi con mechoncito -->
+          <path d="M68,20 C67,11 73,10 74,17 C78,10 84,13 79,21 C99,24 111,39 111,56 C111,76 93,90 71,90 C49,90 31,76 31,56 C31,39 46,24 68,20 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="56" cy="59" r="2.8" fill="#1e1e24"/>
+          <circle cx="86" cy="59" r="2.8" fill="#1e1e24"/>
+          <ellipse cx="47" cy="65" rx="5.2" ry="3" fill="#f6adc6"/>
+          <ellipse cx="95" cy="65" rx="5.2" ry="3" fill="#f6adc6"/>
+          <path d="M68,64 Q71,69 75,64" fill="none" stroke="#1e1e24" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Regla celeste inclinada -->
+          <g transform="translate(18, 62) rotate(-24)">
+            <rect x="0" y="0" width="15" height="54" rx="2" fill="#c9e2ec" stroke="#1e1e24" stroke-width="2.5"/>
+            <line x1="0" y1="9" x2="6" y2="9" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="0" y1="18" x2="5" y2="18" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="0" y1="27" x2="6" y2="27" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="0" y1="36" x2="5" y2="36" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="0" y1="45" x2="6" y2="45" stroke="#1e1e24" stroke-width="2"/>
+          </g>
+        </svg>
+      `,
+
+      // Muñequita mochi con moño rosado leyendo libro celeste junto a libro amarillo grande (referencia exacta image_d13dc2.png) con ojitos
+      pastelNotebook: `
+        <svg class="w-36 h-30 sm:w-44 sm:h-36 overflow-visible" viewBox="0 0 185 150" aria-hidden="true">
+          <polygon points="78,12 81,19 89,19 83,24 85,31 78,26 71,31 73,24 67,19 75,19" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="10,92 13,98 20,98 15,102 17,109 10,105 3,109 5,102 0,98 7,98" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="96,24 98,28 102,28 99,31 100,35 96,32 92,35 93,31 90,28 94,28" fill="#1e1e24"/>
+          <!-- Libro amarillo grande de pie a la derecha -->
+          <g transform="translate(92, 26)">
+            <path d="M0,16 L68,2 L76,8 L10,22 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+            <line x1="12" y1="17" x2="70" y2="5" stroke="#1e1e24" stroke-width="1.6"/>
+            <polygon points="0,16 10,22 10,114 0,106" fill="#f3cf68" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="10,22 78,10 80,104 10,114" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="24,32 64,26 65,52 25,58" fill="#ffffff" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+            <line x1="26" y1="86" x2="64" y2="81" stroke="#1e1e24" stroke-width="2" stroke-linecap="round"/>
+            <line x1="26" y1="92" x2="64" y2="87" stroke="#1e1e24" stroke-width="2" stroke-linecap="round"/>
+            <line x1="26" y1="98" x2="64" y2="93" stroke="#1e1e24" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <!-- Muñequita mochi sentada leyendo libro celeste -->
+          <g transform="translate(18, 30)">
+            <!-- Cabeza mochi redonda grande -->
+            <ellipse cx="44" cy="40" rx="40" ry="35" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
+            <!-- Moño rosado arriba derecha -->
+            <g transform="translate(69, 12) rotate(28)">
+              <path d="M-2,0 C-15,-11 -20,4 -6,10 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M4,2 C17,-7 21,7 6,12 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="1" cy="4" r="3.8" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.2"/>
+            </g>
+            <!-- Carita baja con ojitos -->
+            <circle cx="30" cy="46" r="2.8" fill="#1e1e24"/>
+            <circle cx="58" cy="46" r="2.8" fill="#1e1e24"/>
+            <ellipse cx="22" cy="52" rx="5.5" ry="3.1" fill="#f6adc6"/>
+            <ellipse cx="66" cy="52" rx="5.5" ry="3.1" fill="#f6adc6"/>
+            <path d="M40,52 Q44,57 48,52" fill="none" stroke="#1e1e24" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Piecitos ovalados asomados abajo -->
+            <ellipse cx="28" cy="106" rx="12" ry="6.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5"/>
+            <ellipse cx="60" cy="106" rx="12" ry="6.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5"/>
+            <!-- Libro celeste abierto -->
+            <path d="M14,68 Q29,68 44,77 L44,110 Q29,101 14,100 Z" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M74,68 Q59,68 44,77 L44,110 Q59,101 74,100 Z" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="41" y="76" width="6" height="34" rx="2" fill="#c3dfee" stroke="#1e1e24" stroke-width="2.2"/>
+            <!-- Manitas bolita sujetando los bordes del libro -->
+            <circle cx="13" cy="80" r="6" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5"/>
+            <circle cx="75" cy="80" r="6" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5"/>
+          </g>
+        </svg>
+      `,
+
+      // Crayón naranja trazando línea amarilla sobre hoja celeste con esquina doblada (referencia exacta image_d13dde.png)
+      cuteCrayonNote: `
+        <svg class="w-32 h-26 sm:w-36 sm:h-30 overflow-visible" viewBox="0 0 150 120" aria-hidden="true">
+          <path d="M30,62 L126,62 L138,94 L122,110 L14,110 Z" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="122,110 128,94 138,94" fill="#2563eb" stroke="#1e1e24" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="52" y="93" width="66" height="3.5" rx="1.5" fill="#ffe28a" stroke="#1e1e24" stroke-width="1.4"/>
+          <g transform="translate(26, 14) rotate(-13)">
+            <rect x="0" y="0" width="18" height="7" rx="1.5" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2"/>
+            <rect x="0" y="7" width="18" height="58" fill="#f79c74" stroke="#1e1e24" stroke-width="2.2"/>
+            <line x1="0" y1="12" x2="18" y2="12" stroke="#1e1e24" stroke-width="1.6"/>
+            <line x1="0" y1="60" x2="18" y2="60" stroke="#1e1e24" stroke-width="1.6"/>
+            <rect x="5.5" y="17" width="7" height="38" rx="3.5" fill="#ffe28a" stroke="#1e1e24" stroke-width="1.8"/>
+            <rect x="0" y="65" width="18" height="6" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2"/>
+            <polygon points="3,71 15,71 11,83 7,83" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      `,
+
+      // Escuadra verde pastel con lapicero coral y celeste encima (referencia image_d13dbe.png arriba der)
+      cuteGeometrySet: `
+        <svg class="w-32 h-26 sm:w-36 sm:h-30 overflow-visible" viewBox="0 0 150 120" aria-hidden="true">
+          <polygon points="10,28 134,34 86,98" fill="#cde09b" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="46,42 108,45 83,76" fill="#fcf4dc" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="24" y1="39" x2="28" y2="35" stroke="#1e1e24" stroke-width="1.6"/>
+          <line x1="34" y1="49" x2="38" y2="45" stroke="#1e1e24" stroke-width="1.6"/>
+          <line x1="44" y1="59" x2="48" y2="55" stroke="#1e1e24" stroke-width="1.6"/>
+          <line x1="54" y1="69" x2="58" y2="65" stroke="#1e1e24" stroke-width="1.6"/>
+          <line x1="64" y1="79" x2="68" y2="75" stroke="#1e1e24" stroke-width="1.6"/>
+          <g transform="translate(124, 6) rotate(38)">
+            <rect x="0" y="0" width="8" height="6" rx="2" fill="#d9edf7" stroke="#1e1e24" stroke-width="2"/>
+            <rect x="0" y="6" width="8" height="26" fill="#f79c74" stroke="#1e1e24" stroke-width="2.2"/>
+            <path d="M8,10 L13,10 L13,26" fill="none" stroke="#f79c74" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="0" y="32" width="8" height="28" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.2"/>
+            <polygon points="0,60 8,60 4,71" fill="#f79c74" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      `,
+
+      // Muñequito mochi abrazando bote amarillo con 3 lápices gruesos (referencia image_d1397f.png) con ojitos
+      cuteCaddyBuddy: `
+        <svg class="w-32 h-28 sm:w-36 sm:h-32 overflow-visible" viewBox="0 0 155 135" aria-hidden="true">
+          <polygon points="16,78 19,84 26,84 21,88 23,95 16,91 9,95 11,88 6,84 13,84" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="136,86 139,92 146,92 141,96 143,103 136,99 129,103 131,96 126,92 133,92" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- Muñequito mochi asomándose detrás del bote -->
+          <g transform="translate(64, 18)">
+            <path d="M22,68 L22,98 C22,106 46,106 48,94 L50,68 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M40,12 C39,4 45,3 46,10 C50,3 56,6 51,13 C69,16 80,30 80,46 C80,64 64,77 44,77 C24,77 8,64 8,46 C8,30 21,16 40,12 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="30" cy="48" r="2.8" fill="#1e1e24"/>
+            <circle cx="58" cy="48" r="2.8" fill="#1e1e24"/>
+            <ellipse cx="22" cy="54" rx="5.2" ry="3" fill="#f6adc6"/>
+            <ellipse cx="66" cy="54" rx="5.2" ry="3" fill="#f6adc6"/>
+            <path d="M40,53 Q44,58 48,53" fill="none" stroke="#1e1e24" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <!-- Bote amarillo con 3 lápices grandes -->
+          <g transform="translate(26, 12)">
+            <g transform="rotate(-6 14 25)">
+              <polygon points="4,18 12,2 20,18" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <polygon points="9,8 12,2 15,8" fill="#1e1e24"/>
+              <rect x="4" y="18" width="16" height="32" fill="#c9e2ec" stroke="#1e1e24" stroke-width="2.4"/>
+            </g>
+            <g transform="translate(20, 0)">
+              <polygon points="4,18 12,2 20,18" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <polygon points="9,8 12,2 15,8" fill="#1e1e24"/>
+              <rect x="4" y="18" width="16" height="32" fill="#e6afc6" stroke="#1e1e24" stroke-width="2.4"/>
+            </g>
+            <g transform="translate(40, 0) rotate(6 12 25)">
+              <polygon points="4,18 12,2 20,18" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <polygon points="9,8 12,2 15,8" fill="#1e1e24"/>
+              <rect x="4" y="18" width="16" height="32" fill="#c9e2ec" stroke="#1e1e24" stroke-width="2.4"/>
+            </g>
+            <path d="M2,46 L62,46 L56,102 L8,102 Z" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          </g>
+          <!-- Manita abrazando el bote -->
+          <ellipse cx="86" cy="86" rx="8" ry="5.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5"/>
+          <!-- Lápiz rosado acostado adelante -->
+          <g transform="translate(14, 102) rotate(11)">
+            <rect x="0" y="0" width="10" height="18" rx="4" fill="#f3aac5" stroke="#1e1e24" stroke-width="2.4"/>
+            <rect x="10" y="0" width="10" height="18" fill="#cfd4d8" stroke="#1e1e24" stroke-width="2.4"/>
+            <rect x="20" y="0" width="52" height="18" fill="#e6afc6" stroke="#1e1e24" stroke-width="2.4"/>
+            <polygon points="72,0 72,18 86,9" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+            <polygon points="81,6 81,12 86,9" fill="#1e1e24"/>
+          </g>
+        </svg>
+      `,
+
+      // Muñequito mochi con laptop celeste, mouse y portalápices (referencia image_d139a5.png) con ojitos
+      cuteLaptopBuddy: `
+        <svg class="w-32 h-28 sm:w-36 sm:h-30 overflow-visible" viewBox="0 0 155 125" aria-hidden="true">
+          <polygon points="16,78 19,84 26,84 21,88 23,95 16,91 9,95 11,88 6,84 13,84" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="132,48 135,54 142,54 137,58 139,65 132,61 125,65 127,58 122,54 129,54" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="8" y1="112" x2="146" y2="112" stroke="#1e1e24" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Cabeza mochi redonda grande detrás de la laptop -->
+          <path d="M70,16 C69,8 75,7 76,14 C80,7 86,10 81,17 C101,20 113,35 113,52 C113,71 95,84 73,84 C51,84 33,71 33,52 C33,35 48,20 70,16 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="58" cy="56" r="2.8" fill="#1e1e24"/>
+          <circle cx="88" cy="56" r="2.8" fill="#1e1e24"/>
+          <ellipse cx="49" cy="62" rx="5.2" ry="3" fill="#f6adc6"/>
+          <ellipse cx="97" cy="62" rx="5.2" ry="3" fill="#f6adc6"/>
+          <path d="M69,61 Q73,66 77,61" fill="none" stroke="#1e1e24" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Laptop celeste -->
+          <rect x="44" y="74" width="58" height="38" rx="4" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.5"/>
+          <circle cx="73" cy="93" r="5.5" fill="#9fb2bf"/>
+          <rect x="42" y="109" width="62" height="5" rx="2" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.2"/>
+          <!-- Mouse -->
+          <path d="M22,114 C22,106 34,106 34,114 Z" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.2"/>
+          <!-- Bote con 3 lapicitos -->
+          <g transform="translate(114, 76)">
+            <polygon points="2,8 6,1 10,8" fill="#ffe28a" stroke="#1e1e24" stroke-width="2"/>
+            <rect x="2" y="8" width="8" height="12" fill="#c9e2ec" stroke="#1e1e24" stroke-width="2"/>
+            <polygon points="10,8 14,1 18,8" fill="#ffe28a" stroke="#1e1e24" stroke-width="2"/>
+            <rect x="10" y="8" width="8" height="12" fill="#e6afc6" stroke="#1e1e24" stroke-width="2"/>
+            <polygon points="18,8 22,1 26,8" fill="#ffe28a" stroke="#1e1e24" stroke-width="2"/>
+            <rect x="18" y="8" width="8" height="12" fill="#c9e2ec" stroke="#1e1e24" stroke-width="2"/>
+            <polygon points="0,18 28,18 25,38 3,38" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      `
+    };
+
+    /**
+     * Portada llamativa con "Con Vale Muriel" exclusivamente en ella, y cabeceras limpias en las demás diapositivas
+     */
+    function heroDesignBlock(mainTitle, subPillText, compact = false) {
+      if (compact) {
+        return `
+          <div class="relative z-10 flex items-center justify-center gap-3 py-1 text-center">
+            <span class="hidden sm:inline-block w-3 h-3 rounded-full bg-[#f7b8c8] border-2 border-[#1e1e24]"></span>
+            <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight title-cute">
+              ${mainTitle}
+            </h2>
+            <span class="hidden sm:inline-block w-3 h-3 rounded-full bg-[#c9e29b] border-2 border-[#1e1e24]"></span>
+          </div>
+        `;
+      }
+      return `
+        ${CUTE_ART.coverBlobs}
+        <div class="relative z-10 flex-1 flex flex-col justify-between py-1 sm:py-2 px-1 sm:px-4">
+          <div class="w-full flex items-start justify-between">
+            <div class="transition-transform duration-300 hover:scale-105">${CUTE_ART.coverAlarmAndPad}</div>
+            <div class="transition-transform duration-300 hover:scale-105">${CUTE_ART.coverRocketPencilBuddy}</div>
+          </div>
+
+          <div class="relative z-10 flex flex-col items-center text-center max-w-5xl mx-auto my-auto px-5 py-6 rounded-[40px] cover-title-halo">
+            <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#f7b8c8] border-2 border-[#1e1e24] font-cute text-base sm:text-lg font-bold text-[#1e1e24] mb-3 shadow-[2px_3px_0_#1e1e24]">
+              ✦ Razona UdeA ✦
+            </span>
+            <h1 class="font-display text-5xl sm:text-7xl lg:text-[6.2rem] font-bold leading-[1.02] title-cute mb-5">
+              Acertijos de<br/>ordenamiento
+            </h1>
+            <div class="cover-creator-badge inline-flex items-center gap-2 px-6 py-2 rounded-full font-cute text-2xl sm:text-3xl lg:text-4xl font-bold">
+              <span>♡</span>
+              <span>${subPillText}</span>
+              <span>♡</span>
+            </div>
+          </div>
+
+          <div class="w-full flex items-end justify-between -mb-4 sm:-mb-8 lg:-mb-10">
+            <div class="transition-transform duration-300 hover:scale-105">${CUTE_ART.coverProtractorBuddy}</div>
+            <div class="transition-transform duration-300 hover:scale-105">${CUTE_ART.coverDeskCaddyBooks}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Definición completa de las 21 diapositivas (solo contenido que va en pantalla)
+     */
+    const slides = [
+      // 0: Portada principal
+      {
+        label: "Portada",
+        render: () => `
+          ${heroDesignBlock("Acertijos de ordenamiento", "Con Vale Muriel", false)}
+        `
+      },
+
+      // 1: Escena 1 - Gancho y 3 objetivos
+      {
+        label: "1. ¿Quién llegó de quinto?",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-4">
+            ${heroDesignBlock("Acertijos de ordenamiento", "", true)}
+
+            <div class="kawaii-dashed-box p-5 sm:p-6 text-center max-w-2xl mx-auto w-full">
+              <p class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-[#e5865a]">
+                ¿Quién llegó de quinto?
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-base sm:text-lg">
+              <div class="doodle-card p-4 sm:p-5 bg-white flex items-start gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#f7b8c8] text-[#1e1e24] font-display font-bold flex items-center justify-center shrink-0 border-2 border-[#1e1e24]">01.</span>
+                <p class="font-bold text-[#1e1e24] leading-snug">Reconocer los cinco tipos de ordenamiento</p>
+              </div>
+              <div class="doodle-card p-4 sm:p-5 bg-white flex items-start gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#c9e29b] text-[#1e1e24] font-display font-bold flex items-center justify-center shrink-0 border-2 border-[#1e1e24]">02.</span>
+                <p class="font-bold text-[#1e1e24] leading-snug">Traducir cada pista a un dibujo</p>
+              </div>
+              <div class="doodle-card p-4 sm:p-5 bg-white flex items-start gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#bdd7e7] text-[#1e1e24] font-display font-bold flex items-center justify-center shrink-0 border-2 border-[#1e1e24]">03.</span>
+                <p class="font-bold text-[#1e1e24] leading-snug">Usar trucos para descartar opciones rápido, como en el examen de admisión</p>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-end -mb-2">
+              ${CUTE_ART.cuteOpenBookHeartsBuddy}
+              ${CUTE_ART.cutePencilBuddy}
+            </div>
+          </div>
+        `
+      },
+
+      // 2: Escena 2 - ¿Qué es un acertijo de ordenamiento?
+      {
+        label: "2. ¿Qué es un acertijo?",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-4">
+            ${heroDesignBlock("¿Qué es un acertijo de ordenamiento?", "", true)}
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="doodle-card p-5 text-center bg-[#fff5f7]">
+                <p class="font-display text-2xl sm:text-3xl font-bold text-[#e5865a]">ELEMENTOS</p>
+                <p class="text-base text-slate-600 mt-1">Personas, carros, libros...</p>
+              </div>
+              <div class="doodle-card p-5 text-center bg-[#fffbeb]">
+                <p class="font-display text-2xl sm:text-3xl font-bold text-[#4a6fa5]">POSICIONES</p>
+                <p class="text-base text-slate-600 mt-1">Puestos en fila, pisos, sillas, lugares...</p>
+              </div>
+              <div class="doodle-card p-5 text-center bg-[#f4faed]">
+                <p class="font-display text-2xl sm:text-3xl font-bold text-[#2d8a56]">• PISTAS</p>
+                <p class="text-base text-slate-600 mt-1">Condiciones que ubican cada elemento</p>
+              </div>
+            </div>
+
+            <div class="cute-panel p-5 sm:p-6 bg-[#ffe58f]/45 relative">
+              <p class="text-base uppercase tracking-wider font-bold text-[#1e1e24] mb-3">Fila del banco</p>
+              <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-base sm:text-lg font-bold">
+                <span class="px-3.5 py-1.5 rounded-2xl bg-white border-2 border-[#1e1e24]">6 personas delante</span>
+                <span class="text-xl text-[#e5865a]">+</span>
+                <span class="px-3.5 py-1.5 rounded-2xl bg-white border-2 border-[#1e1e24]">4 detrás</span>
+                <span class="text-xl text-[#e5865a]">+</span>
+                <span class="px-3.5 py-1.5 rounded-2xl bg-[#f7b8c8] border-2 border-[#1e1e24]">1 (tú)</span>
+                <span class="text-xl text-[#1e1e24]">=</span>
+                <span class="px-4 py-1.5 rounded-2xl bg-[#c9e29b] border-2 border-[#1e1e24] text-lg sm:text-xl">11 en total</span>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-end -mb-2">
+              ${CUTE_ART.cuteLaptopBuddy}
+              ${CUTE_ART.cuteCaddyBuddy}
+            </div>
+          </div>
+        `
+      },
+
+      // 3: Escena 3 - Los cinco tipos
+      {
+        label: "3. Los cinco tipos",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-4 overflow-x-auto">
+            ${heroDesignBlock("Los cinco tipos de ordenamiento", "", true)}
+            <table class="w-full text-left border-collapse doodle-card bg-white overflow-hidden">
+              <thead>
+                <tr class="bg-[#ffe58f] text-[#1e1e24] text-base sm:text-lg font-display">
+                  <th class="py-3 px-4 border-b-2 border-[#1e1e24]">Tipo</th>
+                  <th class="py-3 px-4 border-b-2 border-[#1e1e24]">Ejemplo cotidiano</th>
+                  <th class="py-3 px-4 border-b-2 border-[#1e1e24]">Dibujo que usas</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-[#f0e8d5] text-base sm:text-lg font-bold">
+                <tr class="hover:bg-[#fffdf5]">
+                  <td class="py-2.5 px-4 text-[#e5865a]">Lineal (horizontal)</td>
+                  <td class="py-2.5 px-4 font-normal">Puestos en una fila del cine, carros en un parqueadero</td>
+                  <td class="py-2.5 px-4 text-[#2d8a56]">Casillas de izquierda a derecha</td>
+                </tr>
+                <tr class="hover:bg-[#fffdf5]">
+                  <td class="py-2.5 px-4 text-[#e5865a]">Vertical</td>
+                  <td class="py-2.5 px-4 font-normal">Pisos de un edificio, cajones de un archivador</td>
+                  <td class="py-2.5 px-4 text-[#2d8a56]">Casillas de abajo hacia arriba</td>
+                </tr>
+                <tr class="hover:bg-[#fffdf5]">
+                  <td class="py-2.5 px-4 text-[#e5865a]">Circular</td>
+                  <td class="py-2.5 px-4 font-normal">Sillas alrededor de la mesa en la cena</td>
+                  <td class="py-2.5 px-4 text-[#2d8a56]">Círculo con sillas; fijar a uno</td>
+                </tr>
+                <tr class="hover:bg-[#fffdf5]">
+                  <td class="py-2.5 px-4 text-[#e5865a]">Temporal</td>
+                  <td class="py-2.5 px-4 font-normal">Orden de llegada a clase, turnos de exposición</td>
+                  <td class="py-2.5 px-4 text-[#2d8a56]">Línea de tiempo: 1.º, 2.º, 3.º...</td>
+                </tr>
+                <tr class="hover:bg-[#fffdf5]">
+                  <td class="py-2.5 px-4 text-[#e5865a]">Por magnitudes</td>
+                  <td class="py-2.5 px-4 font-normal">Estaturas, edades, precios, notas</td>
+                  <td class="py-2.5 px-4 text-[#2d8a56]">Cadena con &gt; o una "escalera"</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="flex justify-between items-end -mb-2">
+              ${CUTE_ART.cuteRulerBuddy}
+              ${CUTE_ART.cuteCrayonNote}
+            </div>
+          </div>
+        `
+      },
+
+      // 4: Escena 4 - Diccionario de pistas (Parte 1)
+      {
+        label: "4. Diccionario de pistas (1/2)",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-4 overflow-x-auto">
+            ${heroDesignBlock("Diccionario de pistas: de palabras a dibujo", "", true)}
+            <table class="w-full text-left border-collapse doodle-card bg-white overflow-hidden">
+              <thead>
+                <tr class="bg-[#f7b8c8] text-[#1e1e24] text-base sm:text-lg font-display">
+                  <th class="py-2.5 px-4 border-b-2 border-[#1e1e24]">Si la pista dice...</th>
+                  <th class="py-2.5 px-4 border-b-2 border-[#1e1e24]">Significa...</th>
+                  <th class="py-2.5 px-4 border-b-2 border-[#1e1e24]">Lo anotas así</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-[#f0e8d5] text-base sm:text-lg">
+                <tr>
+                  <td class="py-2.5 px-4 font-bold">A está a la derecha de B</td>
+                  <td class="py-2.5 px-4">A está en algún puesto después de B (pueden no estar juntos)</td>
+                  <td class="py-2.5 px-4 font-bold text-[#4a6fa5]">B &nbsp;&nbsp; A</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold">A está inmediatamente (justo) a la derecha de B</td>
+                  <td class="py-2.5 px-4">Están pegados, B primero</td>
+                  <td class="py-2.5 px-4 font-bold text-[#2d8a56]">[B A] (bloque)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold">Entre A y B hay exactamente 2</td>
+                  <td class="py-2.5 px-4">Dos casillas en medio; puestos se diferencian en 3</td>
+                  <td class="py-2.5 px-4 font-bold text-[#4a6fa5]">A _ _ B &nbsp;o&nbsp; B _ _ A</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold">A no está junto a B</td>
+                  <td class="py-2.5 px-4">No pueden ser vecinos (sirve para descartar)</td>
+                  <td class="py-2.5 px-4 font-bold text-[#e5865a]">A ✕ vecino de B</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold">A está en un extremo</td>
+                  <td class="py-2.5 px-4">Primer o último puesto: solo 2 casos</td>
+                  <td class="py-2.5 px-4 font-bold text-[#4a6fa5]">A = 1 &nbsp;o&nbsp; A = último</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="flex justify-end -mb-2">
+              ${CUTE_ART.cutePencilBuddy}
+            </div>
+          </div>
+        `
+      },
+
+      // 5: Escena 4 - Diccionario de pistas (Parte 2)
+      {
+        label: "5. Diccionario de pistas (2/2)",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-4 overflow-x-auto">
+            ${heroDesignBlock("Diccionario de pistas: de palabras a dibujo", "", true)}
+            <table class="w-full text-left border-collapse doodle-card bg-white overflow-hidden">
+              <thead>
+                <tr class="bg-[#f7b8c8] text-[#1e1e24] text-base sm:text-lg font-display">
+                  <th class="py-3 px-4 border-b-2 border-[#1e1e24]">Si la pista dice...</th>
+                  <th class="py-3 px-4 border-b-2 border-[#1e1e24]">Significa...</th>
+                  <th class="py-3 px-4 border-b-2 border-[#1e1e24]">Lo anotas así</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-[#f0e8d5] text-base sm:text-lg">
+                <tr>
+                  <td class="py-3 px-4 font-bold">A es mayor que B, pero menor que C</td>
+                  <td class="py-3 px-4">Dos comparaciones en una sola frase</td>
+                  <td class="py-3 px-4 font-bold text-[#4a6fa5]">C &gt; A &gt; B</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold">A llegó antes que B</td>
+                  <td class="py-3 px-4">A tiene un número de llegada menor</td>
+                  <td class="py-3 px-4 font-bold text-[#4a6fa5]">A ... B (en la línea de tiempo)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold">A está frente a B (mesa de 6)</td>
+                  <td class="py-3 px-4">Diametralmente opuestos: 3 sillas de distancia</td>
+                  <td class="py-3 px-4 font-bold text-[#2d8a56]">Línea recta que pasa por el centro</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="flex justify-between items-end -mb-2">
+              ${CUTE_ART.cuteGeometrySet}
+              ${CUTE_ART.pastelNotebook}
+            </div>
+          </div>
+        `
+      },
+
+      // 6: Escena 5 - Método de los 5 pasos y ejemplo
+      {
+        label: "6. Método de los 5 pasos",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-5">
+            ${heroDesignBlock("El método de los 5 pasos", "", true)}
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+              <div class="lg:col-span-6 flex flex-col gap-2.5">
+                ${[
+                  ["1. DIBUJA", "bg-[#f7b8c8]"],
+                  ["2. TRADUCE", "bg-[#ffe58f]"],
+                  ["3. ANCLA", "bg-[#c9e29b]"],
+                  ["4. RAMIFICA", "bg-[#bdd7e7]"],
+                  ["5. VERIFICA", "bg-[#d6c5eb]"]
+                ].map(([step, cls]) => `
+                  <div class="doodle-card px-4 py-2.5 flex items-center justify-between bg-white">
+                    <span class="font-display text-lg sm:text-xl font-bold text-[#1e1e24]">${step}</span>
+                    <span class="px-3 py-0.5 rounded-full text-xs sm:text-sm font-bold border-2 border-[#1e1e24] ${cls}">PASO</span>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="lg:col-span-6 cute-panel p-6 bg-[#ffe58f]/45 text-base sm:text-lg">
+                <div class="inline-block px-3.5 py-1 rounded-full bg-white border-2 border-[#1e1e24] font-bold text-sm mb-3">
+                  Ejemplo de demostración: Turnos de exposición
+                </div>
+                <p class="font-bold text-[#1e1e24] mb-2">
+                  Lina, Mateo, Sara y Juan exponen uno tras otro.
+                </p>
+                <ul class="space-y-1.5 text-[#1e1e24]">
+                  <li>• Lina expone antes que Mateo.</li>
+                  <li>• Sara expone de última.</li>
+                  <li>• Juan expone justo antes que Lina.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="flex justify-end -mb-2">
+              ${CUTE_ART.cuteCaddyBuddy}
+            </div>
+          </div>
+        `
+      },
+
+      // 7: Escena 6 - Seis trucos estratégicos
+      {
+        label: "7. Seis trucos estratégicos",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-4 overflow-x-auto">
+            ${heroDesignBlock("Seis trucos estratégicos", "", true)}
+            <table class="w-full text-left border-collapse doodle-card bg-white overflow-hidden">
+              <thead>
+                <tr class="bg-[#c9e29b] text-[#1e1e24] text-base sm:text-lg font-display">
+                  <th class="py-2.5 px-4 border-b-2 border-[#1e1e24]">Truco</th>
+                  <th class="py-2.5 px-4 border-b-2 border-[#1e1e24]">En qué consiste</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-[#f0e8d5] text-base sm:text-lg">
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-[#e5865a]">1. Bloques primero</td>
+                  <td class="py-2.5 px-4">Lo que está "justo / inmediatamente" se mueve como una sola pieza. Así hay menos piezas que acomodar.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-[#e5865a]">2. Extremos = solo dos casos</td>
+                  <td class="py-2.5 px-4">Si alguien está en un extremo, abre el caso "primero" y el caso "último". Casi siempre uno se cae rápido.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-[#e5865a]">3. ¿Quién puede ir ahí?</td>
+                  <td class="py-2.5 px-4">Mira una casilla difícil (el 1.º, el último piso) y pregunta quién puede ocuparla. Si nadie puede, ese caso es falso.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-[#e5865a]">4. Encadenar comparaciones</td>
+                  <td class="py-2.5 px-4">En magnitudes, une las cadenas por el nombre que se repite: A &gt; D y D &gt; C dan A &gt; D &gt; C.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-[#e5865a]">5. En círculos, fija a uno</td>
+                  <td class="py-2.5 px-4">Girar la mesa no cambia nada; pon a alguien abajo y ubica a los demás respecto a él.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-[#e5865a]">6. Responder sin terminar</td>
+                  <td class="py-2.5 px-4">A veces no hace falta todo el orden: si ya sabes quién va en el puesto preguntado, responde y verifica.</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="flex justify-end -mb-2">
+              ${CUTE_ART.cuteLaptopBuddy}
+            </div>
+          </div>
+        `
+      },
+
+      // 8: Escena 6 - Errores frecuentes
+      {
+        label: "8. Errores frecuentes",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-5">
+            ${heroDesignBlock("Errores frecuentes", "", true)}
+            <div class="cute-panel p-5 sm:p-7 bg-[#fff5f7] my-auto">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-base sm:text-lg font-bold text-[#1e1e24]">
+                <div class="p-3.5 rounded-2xl bg-white border-2 border-[#1e1e24]">
+                  <span class="text-[#e5865a] font-display mr-1">(1)</span> Confundir "a la derecha" con "inmediatamente a la derecha".
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white border-2 border-[#1e1e24]">
+                  <span class="text-[#e5865a] font-display mr-1">(2)</span> Olvidar el "+1" al contar personas en una fila.
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white border-2 border-[#1e1e24]">
+                  <span class="text-[#e5865a] font-display mr-1">(3)</span> En la mesa redonda, tomar la derecha como si uno mirara la mesa desde afuera: todos miran al centro.
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white border-2 border-[#1e1e24]">
+                  <span class="text-[#e5865a] font-display mr-1">(4)</span> Contar mal "entre A y B hay 2": los puestos se diferencian en 3.
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white border-2 border-[#1e1e24] md:col-span-2">
+                  <span class="text-[#e5865a] font-display mr-1">(5)</span> Contestar una pregunta distinta a la que hicieron (por ejemplo, dar el 4.º lugar cuando preguntan por el 5.º).
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-between items-end -mb-2">
+              ${CUTE_ART.cuteCrayonNote}
+              ${CUTE_ART.cuteRulerBuddy}
+            </div>
+          </div>
+        `
+      },
+
+      // 9: Ejercicio 1 - Enunciado
+      {
+        label: "9. Ejercicio 1: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 1 · La novena de los primos
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Comparación de magnitudes | Nivel Básico
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-7 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                En la novena navideña, cinco primos comparan sus edades: Andrés, Bruno, Camilo, Diana y Esteban. Se sabe que:
+              </p>
+              <div class="space-y-1.5 font-bold">
+                <p><span class="text-[#e5865a] font-display mr-2">I.</span> Diana es mayor que Camilo, pero menor que Andrés.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">II.</span> Bruno es menor que Camilo.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">III.</span> Esteban es mayor que Diana, pero menor que Andrés.</p>
+              </div>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5] mt-1">
+                Si se ordenan por edad, ¿quién ocupa el lugar del medio?
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> Esteban</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> Camilo</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> Diana</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> Bruno</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="grid grid-cols-5 gap-2 w-full max-w-md">
+                ${["1.º", "2.º", "3.º", "4.º", "5.º"].map(pos => `
+                  <div class="flex flex-col items-center">
+                    <div class="w-full h-28 sm:h-36 rounded-2xl bg-white border-2 border-[#1e1e24]"></div>
+                    <span class="mt-2 text-sm font-bold text-slate-600">${pos}</span>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="w-full max-w-md mt-4">
+                <div class="h-0.5 bg-slate-500 relative">
+                  <span class="w-2.5 h-2.5 border-t-2 border-r-2 border-slate-500 rotate-45 absolute right-0 -top-1"></span>
+                </div>
+                <div class="flex justify-between text-sm text-slate-500 mt-1">
+                  <span>mayor</span>
+                  <span>menor</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 10: Ejercicio 1 - Solución
+      {
+        label: "10. Ejercicio 1: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col items-center justify-center gap-6 my-auto">
+            <div class="grid grid-cols-5 gap-2 sm:gap-3 w-full max-w-3xl">
+              ${[
+                { name: "Andrés", pos: "1.º", mid: false },
+                { name: "Esteban", pos: "2.º", mid: false },
+                { name: "Diana", pos: "3.º", mid: true },
+                { name: "Camilo", pos: "4.º", mid: false },
+                { name: "Bruno", pos: "5.º", mid: false }
+              ].map(item => `
+                <div class="flex flex-col items-center">
+                  <div class="w-full h-28 sm:h-40 rounded-2xl border-2 border-[#1e1e24] flex items-center justify-center px-1 text-center font-bold text-base sm:text-xl ${
+                    item.mid
+                      ? "bg-[#c9e29b] text-[#1e1e24] ring-2 ring-[#2d8a56]"
+                      : "bg-white text-[#1e1e24]"
+                  }">
+                    ${item.name}
+                  </div>
+                  <span class="mt-2 text-sm font-bold text-slate-600">${item.pos}</span>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="w-full max-w-3xl">
+              <div class="h-0.5 bg-slate-500 relative">
+                <span class="w-2.5 h-2.5 border-t-2 border-r-2 border-slate-500 rotate-45 absolute right-0 -top-1"></span>
+              </div>
+              <div class="flex justify-between text-sm text-slate-500 mt-1">
+                <span>mayor</span>
+                <span>menor</span>
+              </div>
+            </div>
+
+            <div class="px-5 py-2 rounded-full bg-[#c9e29b]/60 border-2 border-[#1e1e24] text-center font-bold text-lg sm:text-2xl text-[#2d8a56]">
+              Andrés &gt; Esteban &gt; Diana &gt; Camilo &gt; Bruno &nbsp;→&nbsp; en el medio: DIANA
+            </div>
+          </div>
+        `
+      },
+
+      // 11: Ejercicio 2 - Enunciado
+      {
+        label: "11. Ejercicio 2: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 2 · El parqueadero
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Ordenamiento lineal (horizontal) | Nivel Básico
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-7 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                Cinco carros (rojo, azul, negro, blanco y gris) están parqueados en una fila de cinco puestos numerados del 1 al 5, de izquierda a derecha. Se sabe que:
+              </p>
+              <div class="space-y-1.5 font-bold">
+                <p><span class="text-[#e5865a] font-display mr-2">I.</span> El carro negro está en uno de los extremos.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">II.</span> El azul está inmediatamente a la derecha del rojo.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">III.</span> Entre el blanco y el negro hay exactamente dos carros.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">IV.</span> El blanco está a la derecha del gris.</p>
+              </div>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5] mt-1">
+                ¿Qué carro está en el puesto 3?
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> Azul</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> Rojo</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> Blanco</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> Gris</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="grid grid-cols-5 gap-2 w-full max-w-md">
+                ${["1", "2", "3", "4", "5"].map(pos => `
+                  <div class="flex flex-col items-center">
+                    <div class="w-full h-28 sm:h-36 rounded-2xl bg-white border-2 border-[#1e1e24]"></div>
+                    <span class="mt-2 text-sm font-bold text-slate-600">${pos}</span>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="w-full max-w-md mt-4">
+                <div class="h-0.5 bg-slate-500 relative">
+                  <span class="w-2.5 h-2.5 border-t-2 border-r-2 border-slate-500 rotate-45 absolute right-0 -top-1"></span>
+                </div>
+                <div class="flex justify-between text-sm text-slate-500 mt-1">
+                  <span>izquierda</span>
+                  <span>derecha</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 12: Ejercicio 2 - Solución
+      {
+        label: "12. Ejercicio 2: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col items-center justify-center gap-6 my-auto">
+            <div class="grid grid-cols-5 gap-2 sm:gap-3 w-full max-w-3xl">
+              ${[
+                { name: "Gris", pos: "1", bg: "bg-[#d5d8dc] text-[#1e1e24]" },
+                { name: "Blanco", pos: "2", bg: "bg-white text-[#1e1e24]" },
+                { name: "Rojo", pos: "3", bg: "bg-[#fca378] text-[#1e1e24] ring-4 ring-[#c9e29b]" },
+                { name: "Azul", pos: "4", bg: "bg-[#bdd7e7] text-[#1e1e24]" },
+                { name: "Negro", pos: "5", bg: "bg-[#3a3a44] text-white" }
+              ].map(car => `
+                <div class="flex flex-col items-center">
+                  <div class="w-full h-28 sm:h-40 rounded-2xl border-2 border-[#1e1e24] flex items-center justify-center px-1 text-center font-bold text-base sm:text-xl ${car.bg}">
+                    ${car.name}
+                  </div>
+                  <span class="mt-2 text-sm font-bold text-slate-600">${car.pos}</span>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="w-full max-w-3xl">
+              <div class="h-0.5 bg-slate-500 relative">
+                <span class="w-2.5 h-2.5 border-t-2 border-r-2 border-slate-500 rotate-45 absolute right-0 -top-1"></span>
+              </div>
+              <div class="flex justify-between text-sm text-slate-500 mt-1">
+                <span>izquierda</span>
+                <span>derecha</span>
+              </div>
+            </div>
+
+            <div class="px-5 py-2 rounded-full bg-[#c9e29b]/60 border-2 border-[#1e1e24] text-center font-bold text-lg sm:text-2xl text-[#2d8a56]">
+              Gris · Blanco · ROJO · Azul · Negro &nbsp;→&nbsp; puesto 3: ROJO
+            </div>
+          </div>
+        `
+      },
+
+      // 13: Ejercicio 3 - Enunciado
+      {
+        label: "13. Ejercicio 3: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 3 · El edificio
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Ordenamiento vertical | Nivel Intermedio
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-7 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                En un edificio de seis pisos vive una familia por piso: Arango, Bedoya, Cardona, Duque, Echeverri y Franco. Se sabe que:
+              </p>
+              <div class="space-y-1.5 font-bold">
+                <p><span class="text-[#e5865a] font-display mr-2">I.</span> Los Bedoya viven más arriba que los Duque, pero más abajo que los Franco.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">II.</span> Los Arango viven en el piso justo encima de los Franco.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">III.</span> Los Cardona viven en el primer piso o en el último.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">IV.</span> Entre los Arango y los Echeverri hay exactamente un piso.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">V.</span> Los Duque no viven en el primer piso.</p>
+              </div>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5] mt-1">
+                ¿Qué familia vive en el piso 4?
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> Arango</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> Bedoya</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> Echeverri</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> Franco</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="w-4 h-0 border-l-[110px] border-r-[110px] border-b-[24px] border-l-transparent border-r-transparent border-b-[#f7b8c8]"></div>
+              <div class="w-full max-w-xs bg-[#fffdf5] border-2 border-[#1e1e24] rounded-b-2xl p-2.5 flex flex-col gap-2">
+                ${["Piso 6", "Piso 5", "Piso 4", "Piso 3", "Piso 2", "Piso 1"].map(floor => `
+                  <div class="flex items-center gap-3">
+                    <span class="w-14 text-right text-sm font-bold text-slate-600">${floor}</span>
+                    <div class="flex-1 h-9 sm:h-10 rounded-xl bg-white border-2 border-[#1e1e24]"></div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 14: Ejercicio 3 - Solución
+      {
+        label: "14. Ejercicio 3: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col items-center justify-center gap-3 my-auto">
+            <div class="w-4 h-0 border-l-[130px] border-r-[130px] border-b-[28px] border-l-transparent border-r-transparent border-b-[#f7b8c8]"></div>
+            <div class="w-full max-w-md bg-[#fffdf5] border-2 border-[#1e1e24] rounded-b-2xl p-3 flex flex-col gap-2">
+              ${[
+                { floor: "Piso 6", fam: "Arango", hi: false },
+                { floor: "Piso 5", fam: "Franco", hi: false },
+                { floor: "Piso 4", fam: "ECHEVERRI", hi: true },
+                { floor: "Piso 3", fam: "Bedoya", hi: false },
+                { floor: "Piso 2", fam: "Duque", hi: false },
+                { floor: "Piso 1", fam: "Cardona", hi: false }
+              ].map(row => `
+                <div class="flex items-center gap-3">
+                  <span class="w-16 text-right text-sm font-bold text-slate-600">${row.floor}</span>
+                  <div class="flex-1 h-10 sm:h-11 rounded-xl border-2 border-[#1e1e24] flex items-center justify-center font-bold text-base sm:text-lg ${
+                    row.hi ? "bg-[#c9e29b] text-[#1e1e24]" : "bg-white text-[#1e1e24]"
+                  }">
+                    ${row.fam}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="px-5 py-1.5 rounded-full bg-[#c9e29b]/60 border-2 border-[#1e1e24] font-bold text-lg sm:text-2xl text-[#2d8a56] mt-1">
+              Piso 4: ECHEVERRI
+            </div>
+          </div>
+        `
+      },
+
+      // 15: Ejercicio 4 - Enunciado
+      {
+        label: "15. Ejercicio 4: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 4 · La cena de fin de año
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Ordenamiento circular | Nivel Intermedio
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-7 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                Juan, Karen, Luis, María, Nicolás y Olga se sientan alrededor de una mesa redonda con seis sillas igualmente espaciadas, todos mirando hacia el centro. Se sabe que:
+              </p>
+              <div class="space-y-1.5 font-bold">
+                <p><span class="text-[#e5865a] font-display mr-2">I.</span> Juan está sentado frente a Karen.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">II.</span> Luis está inmediatamente a la derecha de Juan.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">III.</span> María no está sentada junto a Karen.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">IV.</span> Olga no está sentada junto a Luis.</p>
+              </div>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5] mt-1">
+                ¿Quién está sentado frente a Luis?
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> Nicolás</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> Olga</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> María</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> Karen</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex items-center justify-center">
+              <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+                <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-[#ffe58f]/65 border-2 border-[#1e1e24] flex items-center justify-center font-display font-bold text-[#1e1e24] text-base tracking-wider">
+                  MESA
+                </div>
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-white border-2 border-[#1e1e24]"></div>
+                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-white border-2 border-[#1e1e24]"></div>
+                <div class="absolute top-12 right-1 w-12 h-12 rounded-full bg-white border-2 border-[#1e1e24]"></div>
+                <div class="absolute bottom-12 right-1 w-12 h-12 rounded-full bg-white border-2 border-[#1e1e24]"></div>
+                <div class="absolute top-12 left-1 w-12 h-12 rounded-full bg-white border-2 border-[#1e1e24]"></div>
+                <div class="absolute bottom-12 left-1 w-12 h-12 rounded-full bg-white border-2 border-[#1e1e24]"></div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 16: Ejercicio 4 - Solución
+      {
+        label: "16. Ejercicio 4: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col items-center justify-center gap-5 my-auto">
+            <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+              <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#ffe58f]/65 border-2 border-[#1e1e24] flex items-center justify-center font-display font-bold text-[#1e1e24] text-lg tracking-wider">
+                MESA
+              </div>
+              <div class="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-white border-2 border-[#1e1e24] flex items-center justify-center font-bold text-sm sm:text-base">Karen</div>
+              <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-white border-2 border-[#1e1e24] flex items-center justify-center font-bold text-sm sm:text-base">Juan</div>
+              <div class="absolute top-12 right-0 w-16 h-16 rounded-full bg-white border-2 border-[#1e1e24] flex items-center justify-center font-bold text-sm sm:text-base">Nicolás</div>
+              <div class="absolute bottom-12 right-0 w-16 h-16 rounded-full bg-white border-2 border-[#1e1e24] flex items-center justify-center font-bold text-sm sm:text-base">Luis</div>
+              <div class="absolute top-12 left-0 w-16 h-16 rounded-full bg-[#c9e29b] text-[#1e1e24] border-2 border-[#1e1e24] flex items-center justify-center font-bold text-sm sm:text-base">OLGA</div>
+              <div class="absolute bottom-12 left-0 w-16 h-16 rounded-full bg-white border-2 border-[#1e1e24] flex items-center justify-center font-bold text-sm sm:text-base">María</div>
+            </div>
+
+            <div class="px-5 py-1.5 rounded-full bg-[#c9e29b]/60 border-2 border-[#1e1e24] font-bold text-lg sm:text-2xl text-[#2d8a56]">
+              Frente a Luis está OLGA
+            </div>
+          </div>
+        `
+      },
+
+      // 17: Ejercicio 5 - Enunciado
+      {
+        label: "17. Ejercicio 5: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 5 · La carrera de 100 metros
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Ordenamiento temporal | Nivel Intermedio
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-7 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                Seis atletas (Sofía, Pablo, Tomás, Úrsula, Valentina y Wilson) corrieron una carrera de 100 metros. No hubo empates. Se sabe que:
+              </p>
+              <div class="space-y-1.5 font-bold">
+                <p><span class="text-[#e5865a] font-display mr-2">I.</span> Pablo llegó antes que Sofía, pero después de Valentina.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">II.</span> Tomás llegó inmediatamente después de Sofía.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">III.</span> Entre Valentina y Wilson llegaron exactamente tres atletas.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">IV.</span> Úrsula no ganó la carrera.</p>
+              </div>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5] mt-1">
+                ¿Quién llegó en quinto lugar?
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> Tomás</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> Úrsula</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> Wilson</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> Pablo</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="grid grid-cols-6 gap-1.5 w-full max-w-md">
+                ${["1.º", "2.º", "3.º", "4.º", "5.º", "6.º"].map(pos => `
+                  <div class="flex flex-col items-center">
+                    <div class="w-full h-28 sm:h-36 rounded-xl bg-white border-2 border-[#1e1e24]"></div>
+                    <span class="mt-2 text-xs sm:text-sm font-bold text-slate-600">${pos}</span>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="w-full max-w-md mt-4">
+                <div class="h-0.5 bg-slate-500 relative">
+                  <span class="w-2.5 h-2.5 border-t-2 border-r-2 border-slate-500 rotate-45 absolute right-0 -top-1"></span>
+                </div>
+                <div class="flex justify-between text-sm text-slate-500 mt-1">
+                  <span>llegó primero</span>
+                  <span>llegó último</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 18: Ejercicio 5 - Solución
+      {
+        label: "18. Ejercicio 5: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col items-center justify-center gap-6 my-auto">
+            <div class="grid grid-cols-6 gap-1.5 sm:gap-2.5 w-full max-w-4xl">
+              ${[
+                { name: "Valentina", pos: "1.º", hi: false },
+                { name: "Pablo", pos: "2.º", hi: false },
+                { name: "Sofía", pos: "3.º", hi: false },
+                { name: "Tomás", pos: "4.º", hi: false },
+                { name: "WILSON", pos: "5.º", hi: true },
+                { name: "Úrsula", pos: "6.º", hi: false }
+              ].map(at => `
+                <div class="flex flex-col items-center">
+                  <div class="w-full h-28 sm:h-40 rounded-2xl border-2 border-[#1e1e24] flex items-center justify-center px-1 text-center font-bold text-sm sm:text-lg ${
+                    at.hi
+                      ? "bg-[#c9e29b] text-[#1e1e24] ring-4 ring-[#2d8a56]"
+                      : "bg-white text-[#1e1e24]"
+                  }">
+                    ${at.name}
+                  </div>
+                  <span class="mt-2 text-sm font-bold text-slate-600">${at.pos}</span>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="w-full max-w-4xl">
+              <div class="h-0.5 bg-slate-500 relative">
+                <span class="w-2.5 h-2.5 border-t-2 border-r-2 border-slate-500 rotate-45 absolute right-0 -top-1"></span>
+              </div>
+              <div class="flex justify-between text-sm text-slate-500 mt-1">
+                <span>llegó primero</span>
+                <span>llegó último</span>
+              </div>
+            </div>
+
+            <div class="px-5 py-1.5 rounded-full bg-[#c9e29b]/60 border-2 border-[#1e1e24] text-center font-bold text-lg sm:text-2xl text-[#2d8a56]">
+              5.º lugar: WILSON
+            </div>
+          </div>
+        `
+      },
+
+      // 19: Ejercicio 6 - Enunciado
+      {
+        label: "19. Ejercicio 6: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 6 · El estante de libros
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              ¿Qué es necesariamente verdadero? | Nivel Avanzado
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-7 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                Cinco libros (Matemáticas, Física, Química, Biología e Historia) están en un estante, en los puestos 1 a 5 de izquierda a derecha. Se sabe que:
+              </p>
+              <div class="space-y-1.5 font-bold">
+                <p><span class="text-[#e5865a] font-display mr-2">I.</span> Física está a la izquierda de Química (no necesariamente juntos).</p>
+                <p><span class="text-[#e5865a] font-display mr-2">II.</span> Historia está en uno de los extremos.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">III.</span> Biología está inmediatamente a la derecha de Matemáticas.</p>
+                <p><span class="text-[#e5865a] font-display mr-2">IV.</span> Química no está en ningún extremo.</p>
+              </div>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5] mt-1">
+                ¿Cuál de las siguientes afirmaciones es necesariamente verdadera?
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-1 text-sm sm:text-base font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-1.5">A.</span> Historia está en el puesto 5.</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-1.5">B.</span> Física está junto a Química.</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-1.5">C.</span> Matemáticas está a la izquierda de Química.</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-1.5">D.</span> Física está en uno de los tres primeros puestos.</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="grid grid-cols-5 gap-2 w-full max-w-md">
+                ${["1", "2", "3", "4", "5"].map(pos => `
+                  <div class="flex flex-col items-center">
+                    <div class="w-full h-28 sm:h-36 rounded-2xl bg-white border-2 border-[#1e1e24]"></div>
+                    <span class="mt-2 text-sm font-bold text-slate-600">${pos}</span>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="w-full max-w-md mt-4">
+                <div class="h-0.5 bg-slate-500 relative">
+                  <span class="w-2.5 h-2.5 border-t-2 border-r-2 border-slate-500 rotate-45 absolute right-0 -top-1"></span>
+                </div>
+                <div class="flex justify-between text-sm text-slate-500 mt-1">
+                  <span>izquierda</span>
+                  <span>derecha</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 20: Ejercicio 6 - Solución
+      {
+        label: "20. Ejercicio 6: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col items-center justify-center gap-4 my-auto overflow-x-auto">
+            <div class="w-full max-w-4xl">
+              <div class="grid grid-cols-6 gap-2 text-center text-sm sm:text-base font-bold text-slate-600 mb-2">
+                <div></div>
+                <div>1</div>
+                <div>2</div>
+                <div>3</div>
+                <div>4</div>
+                <div>5</div>
+              </div>
+
+              ${[
+                { caso: "Caso 1", items: ["Mat", "Bio", "Fís", "Quí", "Hist"], hiIdx: 2 },
+                { caso: "Caso 2", items: ["Fís", "Mat", "Bio", "Quí", "Hist"], hiIdx: 0 },
+                { caso: "Caso 3", items: ["Fís", "Quí", "Mat", "Bio", "Hist"], hiIdx: 0 },
+                { caso: "Caso 4", items: ["Hist", "Fís", "Quí", "Mat", "Bio"], hiIdx: 1 }
+              ].map(c => `
+                <div class="grid grid-cols-6 gap-2 items-center mb-2">
+                  <div class="font-bold text-sm sm:text-lg text-[#4a6fa5] pr-2">${c.caso}</div>
+                  ${c.items.map((txt, idx) => `
+                    <div class="h-11 sm:h-14 rounded-xl border-2 border-[#1e1e24] flex items-center justify-center font-bold text-sm sm:text-base ${
+                      idx === c.hiIdx ? "bg-[#c9e29b] text-[#1e1e24]" : "bg-white text-[#1e1e24]"
+                    }">
+                      ${txt}
+                    </div>
+                  `).join("")}
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="px-5 py-1.5 rounded-full bg-[#c9e29b]/60 border-2 border-[#1e1e24] text-center font-bold text-base sm:text-xl text-[#2d8a56] mt-1">
+              En los 4 casos posibles, Física está en el puesto 1, 2 o 3
+            </div>
+          </div>
+        `
+      },
+
+      // 21: Cierre - Resumen y Reto
+      {
+        label: "21. Cierre: 5 pasos y Reto",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-5">
+            ${heroDesignBlock("Acertijos de ordenamiento", "", true)}
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+              <div class="lg:col-span-5 doodle-card p-5 bg-white">
+                <p class="text-sm uppercase font-bold text-[#4a6fa5] mb-2">Método de los 5 pasos</p>
+                <ol class="space-y-1.5 font-display text-lg sm:text-xl font-bold text-[#1e1e24]">
+                  <li>1. DIBUJA</li>
+                  <li>2. TRADUCE</li>
+                  <li>3. ANCLA</li>
+                  <li>4. RAMIFICA</li>
+                  <li>5. VERIFICA</li>
+                </ol>
+              </div>
+
+              <div class="lg:col-span-7 kawaii-dashed-box p-6 sm:p-8">
+                <div class="inline-block px-3.5 py-1 rounded-full bg-[#f7b8c8] text-[#1e1e24] border-2 border-[#1e1e24] font-bold text-sm mb-3">
+                  RETO FINAL
+                </div>
+                <p class="font-bold text-lg sm:text-2xl leading-relaxed text-[#1e1e24]">
+                  En la fila del restaurante universitario, Camila es la 9.ª contando desde adelante y la 15.ª contando desde atrás. ¿Cuántas personas hay en la fila?
+                </p>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-end -mb-2">
+              ${CUTE_ART.cuteCrayonNote}
+              ${CUTE_ART.pastelNotebook}
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let currentSlide = 0;
+
+    const slideContainer = document.getElementById("slideContainer");
+    const slideCounter = document.getElementById("slideCounter");
+    const slideJump = document.getElementById("slideJump");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const touchZone = document.getElementById("touchZone");
+
+    // Poblar selector desplegable
+    slides.forEach((s, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = s.label;
+      slideJump.appendChild(opt);
+    });
+
+    function renderSlide(index) {
+      try {
+        currentSlide = Math.max(0, Math.min(index, slides.length - 1));
+        slideContainer.classList.remove("slide-enter");
+        void slideContainer.offsetWidth;
+        slideContainer.innerHTML = slides[currentSlide].render();
+        slideContainer.classList.add("slide-enter");
+
+        slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+        slideJump.value = currentSlide;
+
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slides.length - 1;
+        prevBtn.classList.toggle("opacity-45", currentSlide === 0);
+        nextBtn.classList.toggle("opacity-45", currentSlide === slides.length - 1);
+      } catch (err) {
+        slideContainer.innerHTML = `
+          <div class="p-6 text-center text-[#e55b52] font-bold">
+            Error al cargar la diapositiva.
+          </div>
+        `;
+      }
+    }
+
+    prevBtn.addEventListener("click", () => renderSlide(currentSlide - 1));
+    nextBtn.addEventListener("click", () => renderSlide(currentSlide + 1));
+    slideJump.addEventListener("change", (e) => renderSlide(Number(e.target.value)));
+
+    // Soporte de teclado
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "PageDown") {
+        renderSlide(currentSlide + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        renderSlide(currentSlide - 1);
+      }
+    });
+
+    // Soporte táctil por deslizamiento horizontal
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    touchZone.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    touchZone.addEventListener("touchend", (e) => {
+      if (e.changedTouches.length === 1) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          if (dx < 0) renderSlide(currentSlide + 1);
+          else renderSlide(currentSlide - 1);
+        }
+      }
+    }, { passive: true });
+
+    // Inicializar primera diapositiva
+    renderSlide(0);
+  </script>
+</body>
+</html>
